@@ -1,0 +1,1710 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WanderWorld Travel</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f8f7;
+    color: #183b36;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    padding: 12px 18px;
+    border-radius: 6px;
+    background: #059669;
+    color: white;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #047857;
+}
+
+input, select, textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 100%;
+    margin: 8px 0 15px;
+    font-size: 14px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 8px;
+}
+
+#loginPage {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+    linear-gradient(#0008,#0008),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600");
+    background-size: cover;
+    background-position: center;
+    padding: 20px;
+}
+
+.login-box {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 35px;
+    border-radius: 15px;
+    text-align: center;
+    color: #183b36;
+    box-shadow: 0 5px 25px #0005;
+}
+
+.login-box h1 {
+    color: #047857;
+    margin-bottom: 10px;
+}
+
+.login-box h2 {
+    margin: 15px 0;
+}
+
+.login-box button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.login-box p {
+    margin-top: 18px;
+}
+
+.login-box span {
+    color: #047857;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#signupForm {
+    display: none;
+}
+
+#loginMessage, #signupMessage {
+    margin-top: 12px;
+    color: red;
+}
+
+#mainWebsite {
+    display: none;
+}
+
+header {
+    background: #064e46;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.hero {
+    min-height: 430px;
+    background:
+    linear-gradient(#0007,#0007),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 40px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.controls input, .controls select {
+    width: auto;
+    min-width: 180px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #0002;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 18px;
+}
+
+.card-content h3 {
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    margin: 8px 0;
+    line-height: 1.4;
+}
+
+.price {
+    color: #059669;
+    font-size: 19px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.card-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.card-buttons button {
+    flex: 1;
+    padding: 10px 5px;
+}
+
+.fav {
+    background: #e11d48;
+}
+
+.fav:hover {
+    background: #be123c;
+}
+
+/* BOOKING SECTION */
+
+#bookingSection, #historySection {
+    display: none;
+}
+
+.booking-panel {
+    background: white;
+    max-width: 850px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px #0002;
+}
+
+.booking-panel h3 {
+    color: #047857;
+    margin: 20px 0 12px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    min-width: 0;
+}
+
+.addons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.addon-item {
+    background: #ecfdf5;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #a7f3d0;
+}
+
+.addon-item label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.addon-item input {
+    width: auto;
+    margin: 0;
+}
+
+.price-summary {
+    background: #ecfdf5;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.price-summary p {
+    margin: 10px 0;
+}
+
+.total {
+    color: #047857;
+    font-size: 25px;
+    font-weight: bold;
+    border-top: 1px solid #a7f3d0;
+    padding-top: 15px;
+}
+
+.booking-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.booking-buttons button {
+    flex: 1;
+}
+
+.cancel-btn {
+    background: #dc2626;
+}
+
+.cancel-btn:hover {
+    background: #b91c1c;
+}
+
+.booking-item {
+    padding: 18px;
+    margin: 15px 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.booking-item p {
+    margin: 8px 0;
+}
+
+.booking-item button {
+    background: #dc2626;
+    margin-top: 10px;
+}
+
+/* WHATSAPP PAYMENT */
+
+.whatsapp-info {
+    display: none;
+    background: #e7fbea;
+    color: #075e35;
+    border: 1px solid #86efac;
+    padding: 18px;
+    border-radius: 10px;
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+.whatsapp-info h4 {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.whatsapp-info .wa-icon {
+    font-size: 25px;
+}
+
+.whatsapp-btn {
+    background: #25D366;
+}
+
+.whatsapp-btn:hover {
+    background: #128C7E;
+}
+
+.info {
+    background: #dff5ed;
+    text-align: center;
+    padding: 45px 7%;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.info-box {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+footer {
+    background: #064e46;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+/* DARK MODE */
+
+.dark {
+    background: #101b19;
+    color: white;
+}
+
+.dark .card,
+.dark .booking-panel,
+.dark .booking-item {
+    background: #20312d;
+    color: white;
+}
+
+.dark .info {
+    background: #20312d;
+}
+
+.dark .info-box {
+    background: #30443e;
+    color: white;
+}
+
+.dark .price-summary,
+.dark .addon-item {
+    background: #30443e;
+    color: white;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+    background: #30443e;
+    color: white;
+    border-color: #60766e;
+}
+
+.dark .whatsapp-info {
+    background: #153c2a;
+    color: #bbf7d0;
+    border-color: #276749;
+}
+
+@media(max-width:650px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .controls input, .controls select {
+        width: 100%;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-buttons {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<section id="loginPage">
+<div class="login-box">
+
+    <div id="loginForm">
+        <h1>🌍 WanderWorld</h1>
+        <h2>Welcome Back!</h2>
+        <p>Login to explore beautiful destinations.</p>
+
+        <input type="email" id="email"
+        placeholder="Enter your email" required>
+
+        <input type="password" id="password"
+        placeholder="Enter your password" required>
+
+        <button onclick="login()">Login</button>
+
+        <p>Don't have an account?
+        <span onclick="showSignup()">Sign Up</span></p>
+
+        <div id="loginMessage"></div>
+    </div>
+
+    <div id="signupForm">
+        <h1>🌍 WanderWorld</h1>
+        <h2>Create Account</h2>
+
+        <input type="text" id="newName"
+        placeholder="Enter your name">
+
+        <input type="email" id="newEmail"
+        placeholder="Enter your email">
+
+        <input type="password" id="newPassword"
+        placeholder="Create password">
+
+        <button onclick="signup()">Register</button>
+
+        <p>Already have an account?
+        <span onclick="showLogin()">Login</span></p>
+
+        <div id="signupMessage"></div>
+    </div>
+
+</div>
+</section>
+
+<!-- MAIN WEBSITE -->
+
+<div id="mainWebsite">
+
+<header>
+    <div class="logo">🌍 WanderWorld</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#about">About</a>
+        <a href="#" onclick="showHistory();return false;">My Bookings</a>
+        <button onclick="toggleDark()">🌙</button>
+        <button onclick="logout()">Logout</button>
+        <span id="welcome"></span>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <h1>Explore The World</h1>
+        <p>Travel to your dream destinations with WanderWorld.</p>
+        <button onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">
+            Explore Destinations
+        </button>
+    </div>
+</section>
+
+<!-- DESTINATIONS -->
+
+<section class="container" id="destinations">
+
+    <h2 class="section-title">Popular Destinations</h2>
+
+    <div class="controls">
+        <input type="text" id="search"
+        placeholder="Search destination or country"
+        oninput="displayDestinations()">
+
+        <select id="category" onchange="displayDestinations()">
+            <option value="All">All Categories</option>
+            <option value="Beach">Beach</option>
+            <option value="Mountain">Mountain</option>
+            <option value="City">City</option>
+            <option value="Culture">Culture</option>
+        </select>
+
+        <select id="sorting" onchange="displayDestinations()">
+            <option value="default">Sort By</option>
+            <option value="low">Price Low to High</option>
+            <option value="high">Price High to Low</option>
+            <option value="name">Name A to Z</option>
+        </select>
+    </div>
+
+    <div class="grid" id="destinationList"></div>
+
+</section>
+
+<!-- BOOKING SECTION -->
+
+<section class="container" id="bookingSection">
+
+    <h2 class="section-title">✈️ Book Your Dream Trip</h2>
+
+    <div class="booking-panel">
+
+        <form id="bookingForm" onsubmit="confirmBooking(event)">
+
+            <h3>1. Destination Details</h3>
+
+            <label>Select Destination</label>
+            <select id="destinationSelect"
+            onchange="calculateTotal()" required>
+            </select>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Number of Travellers</label>
+                    <input type="number" id="travellers"
+                    min="1" max="20" value="1"
+                    required oninput="calculateTotal()">
+                </div>
+
+                <div class="form-group">
+                    <label>Travel Date</label>
+                    <input type="date" id="travelDate" required>
+                </div>
+
+            </div>
+
+            <h3>2. Personal Information</h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="customerName"
+                    placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="customerEmail"
+                    placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="customerPhone"
+                    placeholder="Enter 10-digit mobile number"
+                    pattern="[0-9]{10}" maxlength="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Travel Package</label>
+                    <select id="travelType" onchange="calculateTotal()">
+                        <option value="Standard">Standard Package</option>
+                        <option value="Premium">Premium Package</option>
+                        <option value="Luxury">Luxury Package</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <h3>3. Additional Services</h3>
+
+            <div class="addons">
+
+                <div class="addon-item">
+                    <label>
+                        <input type="checkbox" id="hotel"
+                        onchange="calculateTotal()">
+                        Hotel Accommodation (+₹5,000/person)
+                    </label>
+                </div>
+
+                <div class="addon-item">
+                    <label>
+                        <input type="checkbox" id="sightseeing"
+                        onchange="calculateTotal()">
+                        Sightseeing (+₹2,000/person)
+                    </label>
+                </div>
+
+                <div class="addon-item">
+                    <label>
+                        <input type="checkbox" id="pickup"
+                        onchange="calculateTotal()">
+                        Airport Pickup (+₹1,000/person)
+                    </label>
+                </div>
+
+            </div>
+
+            <!-- WHATSAPP PAYMENT OPTION -->
+
+            <h3>4. Payment Information</h3>
+
+            <label>Select Payment Method</label>
+
+            <select id="paymentMethod" onchange="toggleWhatsAppInfo()" required>
+                <option value="WhatsApp Payment">WhatsApp Payment</option>
+                <option value="UPI">UPI Payment</option>
+                <option value="Credit/Debit Card">Credit/Debit Card</option>
+                <option value="Cash on Arrival">Cash on Arrival</option>
+            </select>
+
+            <div class="whatsapp-info" id="whatsappInfo">
+                <h4><span class="wa-icon">💬</span> WhatsApp Payment</h4>
+
+                <p>
+                    After confirming your booking, you will be redirected
+                    to WhatsApp with your booking details.
+                </p>
+
+                <p>
+                    Our travel team can share payment instructions
+                    through WhatsApp.
+                </p>
+
+                <p><strong>Note:</strong> This is a demo WhatsApp
+                connection. Payment is not automatically processed.</p>
+            </div>
+
+            <label>Special Requests</label>
+            <textarea id="specialRequests"
+            placeholder="Enter any special requirements (optional)"></textarea>
+
+            <h3>5. Booking Price Summary</h3>
+
+            <div class="price-summary">
+
+                <p>Destination:
+                <strong id="summaryDestination">-</strong></p>
+
+                <p>Price per Person:
+                <strong id="basePrice">₹0</strong></p>
+
+                <p>Package Charges:
+                <strong id="packagePrice">₹0</strong></p>
+
+                <p>Additional Services:
+                <strong id="addonPrice">₹0</strong></p>
+
+                <p>Number of Travellers:
+                <strong id="summaryTravellers">1</strong></p>
+
+                <p class="total">
+                Total Amount: <span id="totalPrice">₹0</span>
+                </p>
+
+            </div>
+
+            <div class="booking-buttons">
+                <button type="submit" class="whatsapp-btn">
+                    💬 Confirm Booking & Continue to WhatsApp
+                </button>
+
+                <button type="button" class="cancel-btn"
+                onclick="closeBooking()">Cancel</button>
+            </div>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- BOOKING HISTORY -->
+
+<section class="container" id="historySection">
+
+    <h2 class="section-title">📋 My Bookings</h2>
+
+    <div class="booking-panel" id="historyList"></div>
+
+    <button onclick="closeHistory()"
+    style="display:block;margin:20px auto">
+        Back to Home
+    </button>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="info" id="about">
+
+    <h2>Why Choose WanderWorld?</h2>
+    <p>Discover the world with affordable and exciting travel packages.</p>
+
+    <div class="info-grid">
+
+        <div class="info-box">
+            <h3>🌍 Global Destinations</h3>
+            <p>Explore beautiful countries.</p>
+        </div>
+
+        <div class="info-box">
+            <h3>💰 Affordable Prices</h3>
+            <p>Travel within your budget.</p>
+        </div>
+
+        <div class="info-box">
+            <h3>❤️ Favourites</h3>
+            <p>Save your favourite places.</p>
+        </div>
+
+        <div class="info-box">
+            <h3>✈️ Easy Booking</h3>
+            <p>Book your dream trip easily.</p>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 WanderWorld Travel Website</p>
+    <p>Explore More. Travel More. Discover More.</p>
+</footer>
+
+</div>
+
+<script>
+
+// DEFAULT LOGIN ACCOUNT
+
+const defaultUser = {
+    name: "Krishnapriya",
+    email: "krishnapriya@gmail.com",
+    password: "Krish123@"
+};
+
+function getUsers() {
+    try {
+        return JSON.parse(localStorage.getItem("travelUsers")) || [];
+    } catch(e) {
+        return [];
+    }
+}
+
+function saveUsers(users) {
+    localStorage.setItem("travelUsers", JSON.stringify(users));
+}
+
+function initializeAccount() {
+    let users = getUsers();
+
+    if(!users.some(u => u.email.toLowerCase() === defaultUser.email.toLowerCase())) {
+        users.push(defaultUser);
+        saveUsers(users);
+    }
+}
+
+initializeAccount();
+
+let currentUser = localStorage.getItem("travelUser") || "";
+
+// LOGIN
+
+function showSignup() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("signupForm").style.display = "block";
+}
+
+function showLogin() {
+    document.getElementById("signupForm").style.display = "none";
+    document.getElementById("loginForm").style.display = "block";
+}
+
+function login() {
+
+    let email = document.getElementById("email").value.trim().toLowerCase();
+    let password = document.getElementById("password").value;
+
+    let user = getUsers().find(u =>
+        u.email.toLowerCase() === email &&
+        u.password === password
+    );
+
+    if(user) {
+        currentUser = user.email;
+        localStorage.setItem("travelUser", currentUser);
+
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("mainWebsite").style.display = "block";
+
+        document.getElementById("welcome").innerText =
+            "Welcome " + user.name;
+
+        document.getElementById("loginMessage").innerText = "";
+
+        displayDestinations();
+
+    } else {
+        document.getElementById("loginMessage").innerText =
+            "Invalid email or password!";
+    }
+}
+
+// SIGNUP
+
+function signup() {
+
+    let name = document.getElementById("newName").value.trim();
+    let email = document.getElementById("newEmail").value.trim().toLowerCase();
+    let password = document.getElementById("newPassword").value;
+
+    let users = getUsers();
+
+    if(!name || !email || !password) {
+        document.getElementById("signupMessage").innerText =
+            "Please fill all details.";
+        return;
+    }
+
+    if(password.length < 6) {
+        document.getElementById("signupMessage").innerText =
+            "Password must contain at least 6 characters.";
+        return;
+    }
+
+    if(users.some(u => u.email.toLowerCase() === email)) {
+        document.getElementById("signupMessage").innerText =
+            "Email already registered. Please login.";
+        return;
+    }
+
+    users.push({name,email,password});
+    saveUsers(users);
+
+    document.getElementById("email").value = email;
+    document.getElementById("password").value = "";
+
+    document.getElementById("signupMessage").innerText = "";
+
+    showLogin();
+
+    document.getElementById("loginMessage").innerText =
+        "Registration successful! Please login.";
+}
+
+// LOGOUT
+
+function logout() {
+
+    localStorage.removeItem("travelUser");
+    currentUser = "";
+
+    document.getElementById("mainWebsite").style.display = "none";
+    document.getElementById("loginPage").style.display = "flex";
+
+    document.getElementById("email").value = "";
+    document.getElementById("password").value = "";
+
+    closeBooking();
+    closeHistory();
+    showLogin();
+}
+
+// RESTORE SESSION
+
+function restoreSession() {
+
+    if(!currentUser) return;
+
+    let user = getUsers().find(u => u.email.toLowerCase() === currentUser.toLowerCase());
+
+    if(user) {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("mainWebsite").style.display = "block";
+
+        document.getElementById("welcome").innerText =
+            "Welcome " + user.name;
+
+        displayDestinations();
+
+    } else {
+        localStorage.removeItem("travelUser");
+        currentUser = "";
+    }
+}
+
+// DESTINATIONS
+
+const destinations = [
+
+{
+    id:1,
+    name:"Maldives",
+    country:"Maldives",
+    price:35000,
+    category:"Beach",
+    image:"https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800",
+    description:"Beautiful beaches and crystal-clear waters."
+},
+
+{
+    id:2,
+    name:"Switzerland",
+    country:"Switzerland",
+    price:75000,
+    category:"Mountain",
+    image:"https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800",
+    description:"Explore beautiful mountains and snowy landscapes."
+},
+
+{
+    id:3,
+    name:"Paris",
+    country:"France",
+    price:60000,
+    category:"City",
+    image:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800",
+    description:"Explore the Eiffel Tower and romantic streets."
+},
+
+{
+    id:4,
+    name:"Bali",
+    country:"Indonesia",
+    price:40000,
+    category:"Beach",
+    image:"https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800",
+    description:"Enjoy tropical beaches and temples."
+},
+
+{
+    id:5,
+    name:"Dubai",
+    country:"UAE",
+    price:45000,
+    category:"City",
+    image:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800",
+    description:"Discover luxury shopping and modern attractions."
+},
+
+{
+    id:6,
+    name:"Taj Mahal",
+    country:"India",
+    price:15000,
+    category:"Culture",
+    image:"https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800",
+    description:"Visit India's famous historical monument."
+},
+
+{
+    id:7,
+    name:"Tokyo",
+    country:"Japan",
+    price:55000,
+    category:"City",
+    image:"https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800",
+    description:"Experience Japanese culture and modern attractions."
+},
+
+{
+    id:8,
+    name:"Rome",
+    country:"Italy",
+    price:65000,
+    category:"Culture",
+    image:"https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800",
+    description:"Explore historic architecture and Italian cuisine."
+},
+
+{
+    id:9,
+    name:"Phuket",
+    country:"Thailand",
+    price:30000,
+    category:"Beach",
+    image:"https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?w=800",
+    description:"Enjoy tropical beaches and beautiful islands."
+},
+
+{
+    id:10,
+    name:"Singapore",
+    country:"Singapore",
+    price:40000,
+    category:"City",
+    image:"https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=800",
+    description:"Discover beautiful gardens and modern attractions."
+},
+
+{
+    id:11,
+    name:"London",
+    country:"United Kingdom",
+    price:85000,
+    category:"City",
+    image:"https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800",
+    description:"Visit famous landmarks and historic streets."
+},
+
+{
+    id:12,
+    name:"New York",
+    country:"USA",
+    price:95000,
+    category:"City",
+    image:"https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800",
+    description:"Explore the city that never sleeps."
+},
+
+{
+    id:13,
+    name:"Sydney",
+    country:"Australia",
+    price:90000,
+    category:"Beach",
+    image:"https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=800",
+    description:"Enjoy the harbour and famous Opera House."
+},
+
+{
+    id:14,
+    name:"Santorini",
+    country:"Greece",
+    price:80000,
+    category:"Beach",
+    image:"https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800",
+    description:"Experience beautiful white buildings and blue sea."
+},
+
+{
+    id:15,
+    name:"Istanbul",
+    country:"Turkey",
+    price:60000,
+    category:"Culture",
+    image:"https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=800",
+    description:"Explore European and Asian culture."
+}
+
+];
+
+// DISPLAY DESTINATIONS
+
+function displayDestinations() {
+
+    let search = document.getElementById("search").value.toLowerCase();
+    let category = document.getElementById("category").value;
+    let sort = document.getElementById("sorting").value;
+
+    let list = destinations.filter(d =>
+        (d.name.toLowerCase().includes(search) ||
+        d.country.toLowerCase().includes(search)) &&
+        (category === "All" || d.category === category)
+    );
+
+    if(sort === "low") list.sort((a,b) => a.price-b.price);
+    if(sort === "high") list.sort((a,b) => b.price-a.price);
+    if(sort === "name") list.sort((a,b) => a.name.localeCompare(b.name));
+
+    let html = "";
+
+    if(list.length === 0) {
+        html = "<p>No destinations found.</p>";
+    }
+
+    list.forEach(d => {
+
+        html += `
+        <div class="card">
+
+            <img src="${d.image}" alt="${d.name}" loading="lazy">
+
+            <div class="card-content">
+
+                <h3>${d.name}</h3>
+
+                <p>📍 ${d.country}</p>
+
+                <p>${d.description}</p>
+
+                <p>Category: ${d.category}</p>
+
+                <div class="price">
+                    ₹${d.price.toLocaleString("en-IN")} / person
+                </div>
+
+                <div class="card-buttons">
+
+                    <button onclick="bookDestination(${d.id})">
+                        Book Now
+                    </button>
+
+                    <button class="fav" onclick="addFavourite(${d.id})">
+                        ❤️ Save
+                    </button>
+
+                </div>
+            </div>
+        </div>`;
+
+    });
+
+    document.getElementById("destinationList").innerHTML = html;
+}
+
+// FAVOURITES
+
+function addFavourite(id) {
+
+    let key = "favourites_" + currentUser;
+
+    let favs = JSON.parse(localStorage.getItem(key)) || [];
+
+    if(favs.includes(id)) {
+        alert("Already added to favourites!");
+        return;
+    }
+
+    favs.push(id);
+
+    localStorage.setItem(key, JSON.stringify(favs));
+
+    alert("Added to favourites!");
+}
+
+// HELPER FUNCTIONS
+
+function formatPrice(amount) {
+    return "₹" + amount.toLocaleString("en-IN");
+}
+
+function getLocalDate() {
+
+    let today = new Date();
+
+    let year = today.getFullYear();
+    let month = String(today.getMonth() + 1).padStart(2,"0");
+    let day = String(today.getDate()).padStart(2,"0");
+
+    return `${year}-${month}-${day}`;
+}
+
+// WHATSAPP PAYMENT DISPLAY
+
+function toggleWhatsAppInfo() {
+
+    let payment = document.getElementById("paymentMethod").value;
+
+    let info = document.getElementById("whatsappInfo");
+
+    if(payment === "WhatsApp Payment") {
+        info.style.display = "block";
+    } else {
+        info.style.display = "none";
+    }
+}
+
+// BOOKING
+
+function bookDestination(id) {
+
+    let select = document.getElementById("destinationSelect");
+
+    select.innerHTML = "";
+
+    destinations.forEach(d => {
+
+        let option = document.createElement("option");
+
+        option.value = d.id;
+        option.textContent =
+            d.name + " - " + formatPrice(d.price);
+
+        select.appendChild(option);
+
+    });
+
+    select.value = id;
+
+    document.getElementById("travellers").value = 1;
+    document.getElementById("travelDate").value = "";
+    document.getElementById("travelDate").min = getLocalDate();
+
+    let user = getUsers().find(u => u.email.toLowerCase() === currentUser.toLowerCase());
+
+    if(user) {
+        document.getElementById("customerName").value = user.name;
+        document.getElementById("customerEmail").value = user.email;
+    }
+
+    document.getElementById("customerPhone").value = "";
+    document.getElementById("travelType").value = "Standard";
+
+    document.getElementById("hotel").checked = false;
+    document.getElementById("sightseeing").checked = false;
+    document.getElementById("pickup").checked = false;
+
+    document.getElementById("paymentMethod").value = "WhatsApp Payment";
+    document.getElementById("specialRequests").value = "";
+
+    toggleWhatsAppInfo();
+
+    document.getElementById("bookingSection").style.display = "block";
+    document.getElementById("historySection").style.display = "none";
+
+    calculateTotal();
+
+    document.getElementById("bookingSection").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+// CALCULATE BOOKING PRICE
+
+function calculateTotal() {
+
+    let id = Number(document.getElementById("destinationSelect").value);
+
+    let count = Number(document.getElementById("travellers").value);
+
+    let d = destinations.find(x => x.id === id);
+
+    if(!d) return;
+
+    if(!Number.isInteger(count) || count < 1 || count > 20) {
+        document.getElementById("totalPrice").innerText =
+            "Enter 1 to 20 travellers";
+        return;
+    }
+
+    let packageType = document.getElementById("travelType").value;
+
+    let multiplier = 1;
+
+    if(packageType === "Premium") multiplier = 1.25;
+    if(packageType === "Luxury") multiplier = 1.50;
+
+    let base = d.price * count;
+
+    let packageExtra = (d.price * multiplier - d.price) * count;
+
+    let addonPerPerson = 0;
+
+    if(document.getElementById("hotel").checked) {
+        addonPerPerson += 5000;
+    }
+
+    if(document.getElementById("sightseeing").checked) {
+        addonPerPerson += 2000;
+    }
+
+    if(document.getElementById("pickup").checked) {
+        addonPerPerson += 1000;
+    }
+
+    let addonTotal = addonPerPerson * count;
+
+    let total = base + packageExtra + addonTotal;
+
+    document.getElementById("summaryDestination").innerText =
+        d.name + ", " + d.country;
+
+    document.getElementById("basePrice").innerText =
+        formatPrice(base);
+
+    document.getElementById("packagePrice").innerText =
+        formatPrice(packageExtra);
+
+    document.getElementById("addonPrice").innerText =
+        formatPrice(addonTotal);
+
+    document.getElementById("summaryTravellers").innerText = count;
+
+    document.getElementById("totalPrice").innerText =
+        formatPrice(total);
+}
+
+// WHATSAPP REDIRECTION
+
+function openWhatsAppPayment(booking) {
+
+    // IMPORTANT:
+    // Replace this number with your actual business WhatsApp number.
+    // Include country code without + sign.
+
+    let whatsappNumber = "919876543210";
+
+    let message =
+        "Hello WanderWorld Travel!\n\n" +
+
+        "I would like to proceed with my travel booking payment.\n\n" +
+
+        "Booking ID: " + booking.reference + "\n" +
+        "Customer Name: " + booking.name + "\n" +
+        "Email: " + booking.email + "\n" +
+        "Phone: " + booking.phone + "\n" +
+        "Destination: " + booking.destination + "\n" +
+        "Country: " + booking.country + "\n" +
+        "Travellers: " + booking.travellers + "\n" +
+        "Travel Date: " + booking.date + "\n" +
+        "Package: " + booking.package + "\n" +
+        "Additional Services: " +
+        (booking.services.length ? booking.services.join(", ") : "None") + "\n" +
+        "Total Amount: " + formatPrice(booking.total) + "\n\n" +
+
+        "Please share the payment instructions.\n" +
+        "Thank you!";
+
+    let whatsappURL =
+        "https://wa.me/" + whatsappNumber +
+        "?text=" + encodeURIComponent(message);
+
+    let whatsappWindow = window.open(
+        whatsappURL,
+        "_blank"
+    );
+
+    // Fallback if the browser blocks the new tab
+
+    if(!whatsappWindow) {
+        window.location.href = whatsappURL;
+    }
+}
+
+// CONFIRM BOOKING
+
+function confirmBooking(event) {
+
+    event.preventDefault();
+
+    let id = Number(document.getElementById("destinationSelect").value);
+
+    let d = destinations.find(x => x.id === id);
+
+    let count = Number(document.getElementById("travellers").value);
+
+    let date = document.getElementById("travelDate").value;
+
+    let name = document.getElementById("customerName").value.trim();
+
+    let email = document.getElementById("customerEmail").value.trim();
+
+    let phone = document.getElementById("customerPhone").value.trim();
+
+    if(!d || !Number.isInteger(count) || count < 1 || count > 20) {
+        alert("Please enter valid traveller details.");
+        return;
+    }
+
+    if(!name || !email || !/^[0-9]{10}$/.test(phone)) {
+        alert("Please enter valid personal details.");
+        return;
+    }
+
+    if(!date || date < getLocalDate()) {
+        alert("Please select a valid future travel date.");
+        return;
+    }
+
+    // PACKAGE CALCULATION
+
+    let packageType = document.getElementById("travelType").value;
+
+    let multiplier = 1;
+
+    if(packageType === "Premium") multiplier = 1.25;
+    if(packageType === "Luxury") multiplier = 1.50;
+
+    let base = d.price * count;
+
+    let packageExtra = (d.price * multiplier - d.price) * count;
+
+    // ADDITIONAL SERVICES
+
+    let addonPerPerson = 0;
+    let selectedServices = [];
+
+    if(document.getElementById("hotel").checked) {
+        addonPerPerson += 5000;
+        selectedServices.push("Hotel Accommodation");
+    }
+
+    if(document.getElementById("sightseeing").checked) {
+        addonPerPerson += 2000;
+        selectedServices.push("Sightseeing");
+    }
+
+    if(document.getElementById("pickup").checked) {
+        addonPerPerson += 1000;
+        selectedServices.push("Airport Pickup");
+    }
+
+    let addonTotal = addonPerPerson * count;
+
+    let total = base + packageExtra + addonTotal;
+
+    let paymentMethod = document.getElementById("paymentMethod").value;
+
+    let booking = {
+
+        reference: "WW" + Date.now(),
+
+        name: name,
+
+        email: email,
+
+        phone: phone,
+
+        destination: d.name,
+
+        country: d.country,
+
+        travellers: count,
+
+        date: date,
+
+        package: packageType,
+
+        services: selectedServices,
+
+        payment: paymentMethod,
+
+        requests: document.getElementById("specialRequests").value,
+
+        basePrice: base,
+
+        packagePrice: packageExtra,
+
+        addonPrice: addonTotal,
+
+        total: total,
+
+        status: "Confirmed"
+
+    };
+
+    let key = "bookings_" + currentUser;
+
+    let bookings = JSON.parse(localStorage.getItem(key)) || [];
+
+    bookings.push(booking);
+
+    // SAVE BOOKING
+
+    localStorage.setItem(key, JSON.stringify(bookings));
+
+    // WHATSAPP PAYMENT REDIRECTION
+
+    if(booking.payment === "WhatsApp Payment") {
+
+        openWhatsAppPayment(booking);
+
+        alert(
+            "🎉 Booking Successful!\n\n" +
+            "Booking ID: " + booking.reference +
+            "\nDestination: " + booking.destination +
+            "\nTravellers: " + booking.travellers +
+            "\nTotal Amount: " + formatPrice(booking.total) +
+            "\n\nWhatsApp is opening. Please send the booking message to continue."
+        );
+
+    } else {
+
+        alert(
+            "🎉 Booking Successful!\n\n" +
+            "Booking ID: " + booking.reference +
+            "\nDestination: " + booking.destination +
+            "\nTravellers: " + booking.travellers +
+            "\nTotal Amount: " + formatPrice(booking.total) +
+            "\nPayment Method: " + booking.payment +
+            "\n\nThank you for choosing WanderWorld!"
+        );
+
+    }
+
+    document.getElementById("bookingForm").reset();
+
+    document.getElementById("whatsappInfo").style.display = "none";
+
+    closeBooking();
+
+    showHistory();
+}
+
+// CLOSE BOOKING
+
+function closeBooking() {
+
+    document.getElementById("bookingSection").style.display = "none";
+}
+
+// BOOKING HISTORY
+
+function showHistory() {
+
+    document.getElementById("bookingSection").style.display = "none";
+    document.getElementById("historySection").style.display = "block";
+
+    let key = "bookings_" + currentUser;
+
+    let bookings = JSON.parse(localStorage.getItem(key)) || [];
+
+    let html = "";
+
+    if(bookings.length === 0) {
+
+        html = "<h3>No bookings yet.</h3>";
+
+    }
+
+    bookings.forEach((b,index) => {
+
+        html += `
+        <div class="booking-item">
+
+            <h3>✈️ ${b.destination}, ${b.country}</h3>
+
+            <p><strong>Booking ID:</strong> ${b.reference}</p>
+
+            <p><strong>Name:</strong> ${b.name}</p>
+
+            <p><strong>Email:</strong> ${b.email}</p>
+
+            <p><strong>Phone:</strong> ${b.phone}</p>
+
+            <p><strong>Travellers:</strong> ${b.travellers}</p>
+
+            <p><strong>Travel Date:</strong> ${b.date}</p>
+
+            <p><strong>Package:</strong> ${b.package}</p>
+
+            <p><strong>Additional Services:</strong>
+            ${b.services.length ? b.services.join(", ") : "None"}</p>
+
+            <p><strong>Payment:</strong> ${b.payment}</p>
+
+            <p><strong>Base Price:</strong> ${formatPrice(b.basePrice)}</p>
+
+            <p><strong>Package Charges:</strong> ${formatPrice(b.packagePrice)}</p>
+
+            <p><strong>Additional Charges:</strong> ${formatPrice(b.addonPrice)}</p>
+
+            <p><strong>Total Amount:</strong> ${formatPrice(b.total)}</p>
+
+            <p><strong>Status:</strong> ${b.status}</p>
+
+            <button onclick="cancelBooking(${index})">
+                Cancel Booking
+            </button>
+
+        </div>`;
+
+    });
+
+    document.getElementById("historyList").innerHTML = html;
+
+    document.getElementById("historySection").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+// CANCEL BOOKING
+
+function cancelBooking(index) {
+
+    if(!confirm("Are you sure you want to cancel this booking?")) {
+        return;
+    }
+
+    let key = "bookings_" + currentUser;
+
+    let bookings = JSON.parse(localStorage.getItem(key)) || [];
+
+    bookings.splice(index,1);
+
+    localStorage.setItem(key, JSON.stringify(bookings));
+
+    alert("Booking cancelled successfully!");
+
+    showHistory();
+}
+
+function closeHistory() {
+
+    document.getElementById("historySection").style.display = "none";
+
+}
+
+// DARK MODE
+
+function toggleDark() {
+
+    document.body.classList.toggle("dark");
+
+}
+
+// START WEBSITE
+
+restoreSession();
+
+displayDestinations();
+
+</script>
+
+</body>
+</html>
